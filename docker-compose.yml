@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  app:
+    container_name: moodmate-app
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongo:27017/moodmate
+    depends_on:
+      - mongo
+    restart: always
+
+  mongo:
+    container_name: moodmate-mongo
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: always
+
+volumes:
+  mongo-data:

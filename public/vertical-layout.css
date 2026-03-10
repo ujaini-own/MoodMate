@@ -1,0 +1,97 @@
+/* VERTICAL LAYOUT - Top to Bottom */
+
+/* Split layout - change to column */
+.split-layout {
+  width: 100%;
+  max-width: 1400px;
+  flex: 1;
+  display: flex;
+  flex-direction: column !important;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* Main dashboard - full width on top */
+.main-dashboard {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  padding-right: 0;
+  overflow-y: visible;
+  /* Let the main container scroll */
+}
+
+/* Chat sidebar - full width on bottom */
+.chat-sidebar {
+  flex: 0 0 500px;
+  width: 100% !important;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(30, 30, 47, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  height: 500px;
+  max-height: 500px;
+}
+
+/* Mood grid - better spacing for vertical layout */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Progress widget - full width */
+.progress-widget {
+  background: rgba(30, 30, 47, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Remove chat-minimized adjustments since layout is vertical */
+.split-layout.chat-minimized .main-dashboard {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+/* Responsive - maintain vertical on all screens */
+@media (max-width: 1200px) {
+  .split-layout {
+    flex-direction: column !important;
+  }
+
+  .chat-sidebar {
+    width: 100% !important;
+    height: 450px;
+    max-height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-layout {
+    padding: 1rem;
+  }
+
+  .chat-sidebar {
+    height: 400px;
+    max-height: 400px;
+  }
+}

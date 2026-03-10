@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>MoodMate - Your Emotional Companion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="layout-fix.css" />
+  <link rel="stylesheet" href="breathing.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Chart.js for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Socket.io for Real-time Notifications -->
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+
+<body>
+  <!-- LANDING PAGE (Default) -->
+  <div id="landing-page" class="landing-container">
+    <nav class="landing-nav">
+      <div class="logo">MoodMate 🧠✨</div>
+      <button id="nav-login-btn" class="nav-btn">Log In</button>
+    </nav>
+
+    <header class="hero-section">
+      <h1 class="hero-title">Your Safe Space to <br> <span class="highlight">Unravel & Breathe.</span></h1>
+      <p class="hero-subtitle">An intelligent companion that listens, understands, and cares. <br> Powered by AI,
+        designed for humans.</p>
+      <button id="get-started-btn" class="cta-btn">Get Started</button>
+    </header>
+
+    <section class="features-section">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Private & Secure</h3>
+        <p>Your conversations are private. We prioritize your anonymity and safety above all.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Powered</h3>
+        <p>Advanced emotion recognition to understand exactly how you feel, not just what you say.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>SafetyNet</h3>
+        <p>Built-in crisis detection ensures that help is always just a heartbeat away.</p>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <p>© 2024 MoodMate. Made with ❤️ for Mental Health Awareness.</p>
+    </footer>
+  </div>
+
+  <!-- LOGIN SCREEN (Hidden by default) -->
+  <div id="login-screen" class="auth-container hidden">
+    <div class="glass-card auth-card">
+      <h1 class="logo">MoodMate 🧠✨</h1>
+      <p class="subtitle">Welcome back.</p>
+
+      <form id="login-form">
+        <input type="text" id="login-username" placeholder="Username" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button type="submit" class="auth-btn">Log In</button>
+      </form>
+
+      <p class="auth-link">New here? <span id="go-to-signup">Create an Account</span></p>
+    </div>
+  </div>
+
+  <!-- SIGNUP SCREEN (Hidden) -->
+  <div id="signup-screen" class="auth-container hidden">
+    <div class="glass-card auth-card">
+      <h1 class="logo">MoodMate 🧠✨</h1>
+      <p class="subtitle">Your space to breathe.</p>
+
+      <form id="register-form">
+        <input type="text" id="reg-username" placeholder="Choose Username" required>
+        <input type="password" id="reg-password" placeholder="Choose Password" required>
+        <input type="text" id="reg-contact" placeholder="Emergency Contact (Optional)">
+        <button type="submit" class="auth-btn">Sign Up</button>
+      </form>
+
+      <p class="auth-link">Already have an account? <span id="go-to-login">Log In</span></p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD (Hidden) -->
+  <div id="admin-dashboard" class="admin-container hidden">
+    <header class="admin-header">
+      <h2>🛡️ SafetyNet Dashboard</h2>
+      <div class="admin-header-right">
+        <div class="notification-bell" id="notification-bell">
+          🔔
+          <span class="notification-badge hidden" id="notification-badge">0</span>
+        </div>
+        <button id="admin-logout" class="logout-btn">Log Out</button>
+      </div>
+    </header>
+    <div class="alerts-wrapper">
+      <h3>🚨 Active Crisis Alerts</h3>
+      <table class="alerts-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>User</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="alerts-body">
+          <!-- Alerts injected here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Users Management Section -->
+    <div class="users-wrapper">
+      <h3>👥 All Users</h3>
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Mood Entries</th>
+            <th>Last Active</th>
+          </tr>
+        </thead>
+        <tbody id="users-body">
+          <!-- Users will be injected here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED APP SHELL (Hidden) -->
+  <div id="authenticated-app" class="app-wrapper hidden">
+    <!-- Unified Navigation Bar -->
+    <nav class="app-navbar">
+      <div class="navbar-container">
+        <div class="navbar-links">
+          <a href="#" class="nav-link active" data-target="dashboard">Dashboard</a>
+          <a href="#" class="nav-link" data-target="analytics">Analytics</a>
+          <a href="#" class="nav-link" data-target="mood-art">Deep Art</a>
+          <a href="#" class="nav-link" data-target="capsules">Capsules</a>
+          <a href="#" class="nav-link" data-target="resources">Sanctuary</a>
+        </div>
+        <div class="navbar-right">
+          <div class="user-info">
+            <span class="user-icon">👤</span>
+            <span class="user-name" id="navbar-username">User</span>
+          </div>
+          <button id="user-logout" class="navbar-logout-btn">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- VIEW: DASHBOARD -->
+    <div id="view-dashboard" class="view-section">
+      <!-- Search Bar (Quote Display) -->
+      <div id="quote-container" class="search-bar-container">
+        <div class="search-bar">
+          <span class="search-icon">💭</span>
+          <input type="text" id="quote-text" class="search-input" placeholder="Loading inspiration..." readonly>
+        </div>
+      </div>
+
+      <!-- Progress Widget (Gamification) -->
+      <div id="progress-widget" class="glass-card progress-widget">
+        <div class="progress-header">
+          <div class="progress-header-left">
+            <span class="level-badge">Level <span id="user-level">1</span></span>
+            <span class="streak-badge">🔥 <span id="user-streak">0</span> day streak</span>
+          </div>
+          <button id="close-progress-btn" class="close-progress-btn" title="Minimize Progress Widget">✕</button>
+        </div>
+        <div class="xp-bar">
+          <div id="xp-fill" class="xp-fill" style="width: 0%"></div>
+        </div>
+        <div class="badges-container" id="badges-container">
+          <!-- Badges will be injected here -->
+        </div>
+        <button id="view-analytics-btn" class="analytics-btn">📊 View My Mood Analytics</button>
+      </div>
+
+      <div class="split-layout">
+        <!-- Main Dashboard (Moods) -->
+        <main class="main-dashboard">
+          <div class="mood-grid">
+            <button class="mood-btn" data-mood="Happy" style="--btn-color: #ffd93d;">
+              <span class="emoji">😊</span>
+              <span class="label">Happy</span>
+            </button>
+            <button class="mood-btn" data-mood="Sad" style="--btn-color: #6c5ce7;">
+              <span class="emoji">😔</span>
+              <span class="label">Heavy</span>
+            </button>
+            <button class="mood-btn" data-mood="Anxious" style="--btn-color: #ff7675;">
+              <span class="emoji">😰</span>
+              <span class="label">Anxious</span>
+            </button>
+            <button class="mood-btn" data-mood="Tired" style="--btn-color: #a29bfe;">
+              <span class="emoji">😴</span>
+              <span class="label">Tired</span>
+            </button>
+            <button class="mood-btn" data-mood="Angry" style="--btn-color: #d63031;">
+              <span class="emoji">😠</span>
+              <span class="label">Frustrated</span>
+            </button>
+            <button class="mood-btn" data-mood="Confused" style="--btn-color: #00cec9;">
+              <span class="emoji">🤔</span>
+              <span class="label">Confused</span>
+            </button>
+            <button class="mood-btn" data-mood="Excited" style="--btn-color: #fd79a8;">
+              <span class="emoji">🤩</span>
+              <span class="label">Excited</span>
+            </button>
+            <button class="mood-btn" data-mood="Calm" style="--btn-color: #74b9ff;">
+              <span class="emoji">😌</span>
+              <span class="label">Calm</span>
+            </button>
+            <button class="mood-btn" data-mood="Lonely" style="--btn-color: #636e72;">
+              <span class="emoji">😞</span>
+              <span class="label">Lonely</span>
+            </button>
+          </div>
+        </main>
+
+        <!-- Chat Sidebar -->
+        <aside class="chat-sidebar">
+          <div class="chat-header">
+            <h3>MoodMate Chat</h3>
+            <div class="chat-header-actions">
+              <div class="status-dot"></div>
+              <button id="close-chat-btn" class="close-chat-btn" title="Minimize Chat">✕</button>
+            </div>
+          </div>
+          <div id="chat-box" class="chat-box">
+            <div class="message system-message">Reference: How are you feeling right now?</div>
+          </div>
+          <form id="chat-form" class="chat-input-area">
+            <button type="button" id="voice-btn" class="voice-btn" title="Voice Input">🎤</button>
+            <input type="text" id="chat-input" placeholder="Type here..." autocomplete="off">
+            <button type="submit" id="send-btn">➤</button>
+          </form>
+        </aside>
+      </div>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-content">
+          <p>&copy; 2026 MoodMate. Your mental wellness companion.</p>
+          <div class="footer-links">
+            <a href="#" onclick="alert('Privacy Policy coming soon!'); return false;">Privacy</a>
+            <span>•</span>
+            <a href="#" onclick="alert('Terms of Service coming soon!'); return false;">Terms</a>
+            <span>•</span>
+            <a href="#" onclick="alert('Contact: support@moodmate.app'); return false;">Contact</a>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Floating Chat Button (shown when chat is minimized) -->
+      <button id="floating-chat-btn" class="floating-chat-btn" title="Open Chat">
+        💬
+      </button>
+
+      <!-- Floating Progress Button (shown when progress widget is minimized) -->
+      <button id="floating-progress-btn" class="floating-progress-btn" title="Show Progress">
+        📊
+      </button>
+    </div>
+
+    <!-- VIEW: ANALYTICS -->
+    <div id="view-analytics" class="view-section hidden">
+      <div class="analytics-page-content">
+        <div class="analytics-page-header">
+          <h1>📊 Your Mood Analytics</h1>
+          <p class="analytics-subtitle">Track your emotional journey and discover patterns</p>
+        </div>
+
+        <!-- Emotional DNA Section (Compact) -->
+        <div class="emotional-dna-section compact">
+          <div class="dna-header-compact"
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <div>
+              <h2 style="font-size: 1.5rem; margin: 0;">🧬 Emotional DNA</h2>
+              <p style="font-size: 0.9rem; color: #aaa; margin: 0;">Your unique behavioral signature</p>
+            </div>
+            <div class="dna-pattern-card-compact"
+              style="background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: 8px; font-size: 0.9rem;">
+              <span id="dna-pattern">Log more moods to unlock patterns.</span>
+            </div>
+          </div>
+
+          <div class="dna-grid compact-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+            <div class="dna-card velocity" style="padding: 15px;">
+              <div class="dna-info">
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa;">Velocity
+                </h4>
+                <p id="dna-velocity" style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;">Analyzing...</p>
+              </div>
+            </div>
+            <div class="dna-card signature" style="padding: 15px;">
+              <div class="dna-info">
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa;">Signature
+                </h4>
+                <p id="dna-signature" style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;">Analyzing...</p>
+              </div>
+            </div>
+            <div class="dna-card resonance" style="padding: 15px;">
+              <div class="dna-info">
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa;">Resonance
+                </h4>
+                <p id="dna-resonance" style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;">Analyzing...</p>
+              </div>
+            </div>
+            <div class="dna-card weather" style="padding: 15px;">
+              <div class="dna-info">
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #aaa;">Forecast
+                </h4>
+                <p id="dna-weather" style="font-size: 1.1rem; font-weight: bold; margin-top: 5px;">Analyzing...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-charts-grid"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+          <div class="chart-card">
+            <h3>Mood Trend (7 Days)</h3>
+            <canvas id="mood-trend-chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Mood Distribution</h3>
+            <canvas id="mood-distribution-chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>⏰ Mood by Time of Day</h3>
+            <p style="font-size: 0.8rem; color: #aaa;">When do you feel most active?</p>
+            <canvas id="mood-time-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: RESOURCES -->
+    <div id="view-resources" class="view-section hidden">
+      <div class="resources-content">
+        <div class="resources-header">
+          <h1>🌿 Wellness Resources</h1>
+          <p>Tools to help you find your balance</p>
+        </div>
+
+        <div class="resources-grid">
+          <!-- Sonic Sanctuary (Music) -->
+          <section class="resource-card music-card">
+            <div class="card-header">
+              <h2>🎵 Sonic Sanctuary</h2>
+              <p>Curated soundscapes to lift your mood</p>
+              <button id="start-breathing-btn" class="text-btn" style="margin-top: 10px;">🌬️ Start Breathing
+                Exercise</button>
+            </div>
+            <div class="music-player-container">
+              <div class="music-tabs">
+                <button class="music-tab active" data-track="focus">Focus</button>
+                <button class="music-tab" data-track="relax">Relax</button>
+                <button class="music-tab" data-track="sleep">Sleep</button>
+              </div>
+              <div class="video-container">
+                <iframe id="music-frame" width="100%" height="200"
+                  src="https://www.youtube-nocookie.com/embed/jfKfPfyJRdk?controls=0" title="YouTube video player"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+          </section>
+
+          <!-- Anchor Word System -->
+          <section class="resource-card anchor-card">
+            <div class="card-header">
+              <h2>🧭 Anchor Word</h2>
+              <p>Choose a word that grounds you instantly</p>
+            </div>
+            <div class="anchor-input-container">
+              <input type="text" id="anchor-input" placeholder="e.g., Breathe, Still, Enough" maxlength="15">
+              <button id="save-anchor-btn">Set</button>
+            </div>
+            <div id="current-anchor-display" class="hidden">
+              <p>Your Anchor:</p>
+              <h3 id="anchor-word-text">Breathe</h3>
+              <button id="edit-anchor-btn" class="text-btn">Change</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: MOOD ART -->
+    <div id="view-mood-art" class="view-section hidden">
+      <h1 class="page-title">🎨 Your Emotional Canvas</h1>
+
+      <!-- Art Tabs -->
+      <div class="art-tabs">
+        <button class="art-tab active" data-mode="generative">Generative Art</button>
+        <button class="art-tab" data-mode="drawing">Draw Yourself</button>
+      </div>
+
+      <!-- GENERATIVE MODE -->
+      <div id="art-mode-generative" class="art-mode-content active">
+        <p class="section-subtitle">Turn your feelings into a masterpiece. Each stroke represents a moment in your
+          journey.
+        </p>
+        <div class="art-container" style="text-align: center; margin-top: 30px;">
+          <canvas id="mood-art-canvas" width="600" height="400"
+            style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); background: #1a1a1a;"></canvas>
+          <br>
+          <button id="generate-art-btn" class="primary-btn" style="margin-top: 20px;">🔄 Regenerate Masterpiece</button>
+          <button id="download-art-btn" class="secondary-btn" style="margin-top: 20px; margin-left: 10px;">⬇️ Download
+            Art</button>
+        </div>
+      </div>
+
+      <!-- DRAWING MODE -->
+      <div id="art-mode-drawing" class="art-mode-content hidden">
+        <p class="section-subtitle">Express yourself freely. Draw what you feel.</p>
+
+        <div class="drawing-tools">
+          <input type="color" id="draw-color" value="#ffd700" title="Brush Color">
+          <input type="range" id="draw-size" min="1" max="50" value="5" title="Brush Size">
+          <button id="tool-eraser" class="tool-btn" title="Eraser">🧹</button>
+          <button id="tool-clear" class="tool-btn" title="Clear Canvas">🗑️</button>
+        </div>
+
+        <div class="art-container" style="text-align: center; margin-top: 10px;">
+          <canvas id="drawing-canvas" width="600" height="400"
+            style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); background: #fff; cursor: crosshair; touch-action: none;"></canvas>
+          <br>
+          <button id="download-drawing-btn" class="secondary-btn" style="margin-top: 20px;">⬇️ Download Drawing</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: TIME CAPSULES -->
+    <div id="view-capsules" class="view-section hidden">
+      <h1 class="page-title">⏳ Future Self Capsules</h1>
+      <p class="section-subtitle">Send a message to your future self. It will unlock when you need it most.</p>
+
+      <div class="capsule-container" style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <!-- Create Capsule -->
+        <div class="card" style="flex: 1; min-width: 300px;">
+          <h3>✍️ Write a Note</h3>
+          <div class="form-group">
+            <label>Open when I feel...</label>
+            <select id="capsule-mood-trigger" class="input-field">
+              <option value="Sad">😢 Sad</option>
+              <option value="Anxious">😰 Anxious</option>
+              <option value="Angry">😡 Angry</option>
+              <option value="Lonely">😔 Lonely</option>
+              <option value="Happy">😊 Happy</option>
+              <option value="Proud">🦁 Proud</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea id="capsule-message" class="input-field" rows="4"
+              placeholder="Note to self: Remember that this feeling is temporary..."></textarea>
+          </div>
+          <button id="seal-capsule-btn" class="primary-btn" style="width: 100%;">🔒 Seal Capsule</button>
+        </div>
+
+        <!-- Unlocked Capsules -->
+        <div class="card" style="flex: 1; min-width: 300px;">
+          <h3>🔓 Unlocked Messages</h3>
+          <div id="unlocked-capsules-list" class="capsule-list">
+            <p style="color: #888; font-style: italic;">No messages unlocked yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRISIS MODAL -->
+  <div id="crisis-modal" class="modal-overlay hidden">
+    <div id="crisis-main-content">
+      <h2>❤️ You are not alone.</h2>
+      <p>We detected that you might be going through a crisis. Keep in mind that I am an AI, not a human.</p>
+      <div class="helplines">
+        <div class="helpline-item">📞 <strong>988</strong> (Suicide & Crisis Lifeline)</div>
+        <div class="helpline-item">📞 <strong>1-800-273-8255</strong> (National Prevention)</div>
+      </div>
+      <div class="crisis-actions">
+        <button id="close-modal-btn" class="crisis-btn safe" onclick="handleCrisisSafe()">I am safe now</button>
+        <button id="crisis-silent-btn" class="crisis-btn silent" onclick="handleCrisisSilent()">I don't want to talk
+          about it</button>
+      </div>
+    </div>
+
+    <!-- Secondary Screen (Hidden by default) -->
+    <div id="crisis-secondary-content" class="hidden">
+      <h2>We hear you.</h2>
+      <p>Would you like to talk to a human, or shall we continue chatting together?</p>
+      <div class="crisis-actions">
+        <button id="crisis-contact-human" class="crisis-btn human">Talk to Human/Admin</button>
+        <button id="crisis-continue-bot" class="crisis-btn bot">Continue with MoodMate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BREATHING BUBBLE OVERLAY -->
+  <div id="breathing-overlay" class="breathing-overlay">
+    <button id="close-breathing" class="close-breathing-btn">✖</button>
+
+    <div class="breathing-container">
+      <div id="breathing-circle" class="breathing-circle"></div>
+      <div id="breathing-label" class="breathing-text">Inhale</div>
+    </div>
+
+    <p id="breathing-guide" class="breathing-guide">
+      Focus on the expanding circle. Breathe in deeply...
+    </p>
+  </div>
+
+  <script>
+    // Fail-Safe Crisis Handlers
+
+    function safeAddMessage(text, sender) {
+      // Try using the main script's function first
+      if (typeof addMessage === 'function') {
+        try {
+          addMessage(text, sender);
+          return;
+        } catch (e) {
+          console.error("Main addMessage failed, using fallback:", e);
+        }
+      }
+
+      // Fallback: Direct DOM manipulation
+      const chatBox = document.getElementById('chat-box');
+      if (chatBox) {
+        const div = document.createElement('div');
+        div.classList.add('message');
+        div.classList.add(sender === 'bot' ? 'ai-message' : 'user-message');
+
+        // Simple sanitization for user input, trust bot output
+        div.innerHTML = text;
+
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      } else {
+        alert(text); // Last resort if even chat box is missing
+      }
+    }
+
+    window.handleCrisisSafe = function () {
+      console.log('Crisis: Safe clicked (Inline)');
+      const crisisModal = document.getElementById('crisis-modal');
+      if (crisisModal) crisisModal.classList.add('hidden');
+
+      setTimeout(() => {
+        const main = document.getElementById('crisis-main-content');
+        const sec = document.getElementById('crisis-secondary-content');
+        if (main) main.classList.remove('hidden');
+        if (sec) sec.classList.add('hidden');
+      }, 500);
+    };
+
+    window.handleCrisisSilent = function () {
+      console.log('Crisis: Silent clicked (Inline) -> Deep Chat');
+      const crisisModal = document.getElementById('crisis-modal');
+      if (crisisModal) crisisModal.classList.add('hidden');
+
+      setTimeout(() => {
+        const main = document.getElementById('crisis-main-content');
+        const sec = document.getElementById('crisis-secondary-content');
+        if (main) main.classList.remove('hidden');
+        if (sec) sec.classList.add('hidden');
+      }, 500);
+
+      setTimeout(() => {
+        safeAddMessage("I hear you. This must be incredibly heavy to carry alone. I am here to listen deeply—what is concerning you the most right now?", 'bot');
+
+        if (typeof triggerCrisisAlert === 'function') {
+          triggerCrisisAlert("User entered Deep Chat Mode via Crisis Modal (Inline)");
+        }
+      }, 600);
+    };
+  </script>
+  <script src="chat-toggle.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "admin123",
+    "role": "admin",
+    "contact": "admin@moodmate.com"
+  },
+  {
+    "id": 1770398663669,
+    "username": "srinidhi",
+    "password": "srinidhi",
+    "contact": "Not provided",
+    "role": "user"
+  },
+  {
+    "id": 1770436088697,
+    "username": "srinidhiskp",
+    "password": "srinidhi",
+    "contact": "1234567890",
+    "role": "user"
+  }
+]

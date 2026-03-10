@@ -1,0 +1,24 @@
+{
+  "users": {
+    "srinidhi": {
+      "streak": 1,
+      "lastCheckIn": "2026-02-07T04:01:36.482Z",
+      "totalCheckIns": 7,
+      "badges": [
+        "first_step"
+      ],
+      "level": 1,
+      "xp": 70
+    },
+    "srinidhiskp": {
+      "streak": 1,
+      "lastCheckIn": "2026-02-07T05:22:53.990Z",
+      "totalCheckIns": 8,
+      "badges": [
+        "first_step"
+      ],
+      "level": 1,
+      "xp": 80
+    }
+  }
+}
